@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2>Welcome {{ request.user.username }}</h2>
+
+    <p class="text-muted">
+        AI Based Resume Analyzer Dashboard
+    </p>
+
+    <hr>
+
+    <a href="/upload/" class="btn btn-primary">
+        Upload Resume
+    </a>
+
+</div>
+
+{% endblock %}

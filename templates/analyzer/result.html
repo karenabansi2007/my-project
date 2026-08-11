@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Resume Analysis
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- ATS Score -->
+    <div class="col-md-4">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h3>ATS Score</h3>
+
+                <h1 class="display-3 text-success">
+                    {{ ats_score }}%
+                </h1>
+
+                <div class="progress mt-4" style="height:30px;">
+
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                        role="progressbar"
+                        style="width: {{ ats_score }}%;"
+                        aria-valuenow="{{ ats_score }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        {{ ats_score }}%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Job Role -->
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h3>Selected Job Role</h3>
+
+                <h4 class="text-primary">
+                    {{ job_role|title }}
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+    <!-- Skills Found -->
+    <div class="col-md-6">
+
+        <div class="card border-success shadow">
+
+            <div class="card-header bg-success text-white">
+                <h4>✅ Skills Found</h4>
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group">
+
+                    {% for skill in found_skills %}
+
+                    <li class="list-group-item">
+                        {{ skill }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="col-md-6">
+
+        <div class="card border-danger shadow">
+
+            <div class="card-header bg-danger text-white">
+                <h4>❌ Missing Skills</h4>
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group">
+
+                    {% for skill in missing_skills %}
+
+                    <li class="list-group-item">
+                        {{ skill }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+
+<!-- Resume Suggestions -->
+
+<div class="card shadow border-warning">
+
+    <div class="card-header bg-warning">
+        <h4>💡 Resume Suggestions</h4>
+    </div>
+
+    <div class="card-body">
+
+        <ul class="list-group">
+
+            {% for suggestion in suggestions %}
+
+            <li class="list-group-item">
+                {{ suggestion }}
+            </li>
+
+            {% empty %}
+
+            <li class="list-group-item">
+                Excellent Resume 🎉
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+<br>
+
+<!-- Resume Sections -->
+
+<div class="card shadow">
+
+    <div class="card-header bg-info text-white">
+        <h4>📑 Resume Sections</h4>
+    </div>
+
+    <div class="card-body">
+
+        <ul class="list-group">
+
+            {% for section, status in sections.items %}
+
+            <li class="list-group-item d-flex justify-content-between">
+
+                {{ section }}
+
+                {% if status %}
+                    <span class="text-success fw-bold">✔ Present</span>
+                {% else %}
+                    <span class="text-danger fw-bold">✘ Missing</span>
+                {% endif %}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+<br>
+
+<!-- Resume Text -->
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h4>📄 Extracted Resume Text</h4>
+    </div>
+
+    <div class="card-body">
+
+        <pre>{{ text }}</pre>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="text-center">
+
+    <a href="/upload/" class="btn btn-primary">
+        Analyze Another Resume
+    </a>
+
+    <a href="/dashboard/" class="btn btn-success">
+        Go to Dashboard
+    </a>
+
+   
+</div>
+
+{% endblock %}
